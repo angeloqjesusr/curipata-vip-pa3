@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curipata VIP Car Detailing | Gestión CRUD Optimizada</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+    <header class="header">
+        <div class="header__container">
+            <div class="header__brand">
+                <span class="header__badge">PERSISTENCIA &amp; OPTIMIZACIÓN SQL</span>
+                <h1 class="header__title">CURIPATA VIP <span class="header__title--accent">CAR DETAILING</span></h1>
+            </div>
+            <div class="perf-card" aria-live="polite">
+                <span class="perf-card__label">Última Consulta API</span>
+                <strong class="perf-card__value" id="perfTimer">0.00 ms</strong>
+                <span class="perf-card__meta" id="perfMeta">Índices + Paginación + Caché</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- SECCIÓN FORMULARIO CREATE / UPDATE -->
+        <section class="panel" aria-labelledby="formHeading">
+            <div class="panel__header">
+                <h2 class="panel__title" id="formHeading">Registrar Nueva Orden de Servicio</h2>
+                <button type="button" class="btn btn--ghost" id="btnCancelarEdicion" hidden>Cancelar Edición</button>
+            </div>
+
+            <form class="form" id="ordenForm">
+                <input type="hidden" id="ordenId">
+
+                <fieldset class="form__fieldset">
+                    <legend class="form__legend">1. Datos del Cliente</legend>
+                    <div class="form__grid">
+                        <div class="form__group">
+                            <label class="form__label" for="dni">DNI / RUC *</label>
+                            <input class="form__input" type="text" id="dni" maxlength="15" required placeholder="Ej. 71234567">
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="nombreCompleto">Nombre Completo *</label>
+                            <input class="form__input" type="text" id="nombreCompleto" required placeholder="Ej. Carlos Mendoza">
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="telefono">Teléfono *</label>
+                            <input class="form__input" type="tel" id="telefono" required placeholder="Ej. 987654321">
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="email">Correo Electrónico</label>
+                            <input class="form__input" type="email" id="email" placeholder="cliente@correo.com">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form__fieldset">
+                    <legend class="form__legend">2. Datos del Vehículo</legend>
+                    <div class="form__grid">
+                        <div class="form__group">
+                            <label class="form__label" for="placa">Placa *</label>
+                            <input class="form__input" type="text" id="placa" maxlength="15" required placeholder="Ej. W3X-999">
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="marca">Marca *</label>
+                            <input class="form__input" type="text" id="marca" required placeholder="Ej. Toyota">
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="modelo">Modelo *</label>
+                            <input class="form__input" type="text" id="modelo" required placeholder="Ej. Land Cruiser Prado">
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="anio">Año *</label>
+                            <input class="form__input" type="number" id="anio" min="1980" max="2027" value="2024" required>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="color">Color *</label>
+                            <input class="form__input" type="text" id="color" required placeholder="Ej. Negro Perlado">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form__fieldset">
+                    <legend class="form__legend">3. Detalle del Servicio Detailing</legend>
+                    <div class="form__grid">
+                        <div class="form__group">
+                            <label class="form__label" for="servicio">Servicio *</label>
+                            <select class="form__select" id="servicio" required>
+                                <option value="Lavado Detailing VIP + Descontaminado">Lavado Detailing VIP + Descontaminado</option>
+                                <option value="Tratamiento Cerámico 9H">Tratamiento Cerámico 9H</option>
+                                <option value="Limpieza Profunda de Salón y Extracción">Limpieza Profunda de Salón y Extracción</option>
+                                <option value="Pulido y Corrección de Barniz 3 Pasos">Pulido y Corrección de Barniz 3 Pasos</option>
+                            </select>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="categoria">Categoría *</label>
+                            <select class="form__select" id="categoria" required>
+                                <option value="EXTERIOR">EXTERIOR</option>
+                                <option value="INTERIOR">INTERIOR</option>
+                                <option value="PROTECCION">PROTECCIÓN CERÁMICA</option>
+                            </select>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="precio">Precio (S/) *</label>
+                            <input class="form__input" type="number" step="0.01" id="precio" required placeholder="250.00">
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="estado">Estado *</label>
+                            <select class="form__select" id="estado" required>
+                                <option value="PENDIENTE">PENDIENTE</option>
+                                <option value="EN_PROCESO">EN PROCESO</option>
+                                <option value="COMPLETADO">COMPLETADO</option>
+                            </select>
+                        </div>
+                        <div class="form__group form__group--full">
+                            <label class="form__label" for="observaciones">Observaciones Técnicas</label>
+                            <input class="form__input" type="text" id="observaciones" placeholder="Inspección inicial de pintura e interior...">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="form__actions">
+                    <button type="submit" class="btn btn--primary" id="btnGuardar">Guardar Orden en PostgreSQL</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- SECCIÓN LISTADO OPTIMIZADO (PAGINACIÓN + FILTROS INDEXADOS) -->
+        <section class="panel" aria-labelledby="listHeading">
+            <div class="panel__header">
+                <div>
+                    <h2 class="panel__title" id="listHeading">Órdenes de Trabajo Registradas</h2>
+                    <p class="panel__subtitle" id="totalInfo">Cargando registros...</p>
+                </div>
+                <div class="filters">
+                    <input class="form__input filters__input" type="text" id="filtroPlaca" placeholder="Buscar por placa (ej. W3X)...">
+                    <select class="form__select filters__select" id="filtroEstado" aria-label="Filtrar por estado">
+                        <option value="">Todos los estados</option>
+                        <option value="PENDIENTE">PENDIENTE</option>
+                        <option value="EN_PROCESO">EN PROCESO</option>
+                        <option value="COMPLETADO">COMPLETADO</option>
+                    </select>
+                    <button type="button" class="btn btn--primary" id="btnFiltrar">Consultar</button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="table">
+                    <thead class="table__head">
+                        <tr>
+                            <th class="table__th">Código</th>
+                            <th class="table__th">Placa / Vehículo</th>
+                            <th class="table__th">Cliente (DNI)</th>
+                            <th class="table__th">Servicio</th>
+                            <th class="table__th">Precio</th>
+                            <th class="table__th">Estado</th>
+                            <th class="table__th">Acciones CRUD</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table__body" id="ordenesBody"></tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button type="button" class="btn btn--ghost" id="btnPrev">← Anterior</button>
+                <span class="pagination__info" id="pageInfo">Página 1 de 1</span>
+                <button type="button" class="btn btn--ghost" id="btnNext">Siguiente →</button>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+</body>
+</html>
